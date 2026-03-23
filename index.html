@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אזרחות ופסח | כיתה ט'</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9973A;--gold-light:#F0C96A;--gold-pale:#FDF3DC;--red-deep:#8B1A1A;--red-mid:#B03030;--parchment:#F7EDD8;--parchment-dark:#EDD9A3;--ink:#2A1A0A;--ink-light:#5A3E28;--blue-civic:#1A4A7A;--blue-light:#EAF1FA;--green-ok:#2A6A3A;--shadow:rgba(42,26,10,0.15);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--parchment);color:var(--ink);font-family:'Heebo',sans-serif;font-size:16px;line-height:1.7;min-height:100vh;}
+header{background:linear-gradient(135deg,var(--red-deep),#5C1010,#3A0A0A);color:#FDF3DC;padding:2.5rem 2rem 2rem;text-align:center;position:relative;overflow:hidden;box-shadow:0 6px 32px rgba(0,0,0,0.35);}
+header::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 18px,rgba(201,151,58,0.06) 18px,rgba(201,151,58,0.06) 19px);}
+.ornament{font-size:2rem;letter-spacing:.4rem;color:var(--gold);margin-bottom:.5rem;position:relative;}
+header h1{font-family:'Frank Ruhl Libre',serif;font-size:clamp(1.9rem,5vw,3.2rem);font-weight:900;line-height:1.2;position:relative;text-shadow:2px 3px 12px rgba(0,0,0,.5);}
+header h1 span{color:var(--gold-light);}
+.h-sub{margin-top:.8rem;font-size:1rem;color:rgba(253,243,220,.75);font-weight:300;position:relative;}
+.h-meta{display:flex;justify-content:center;gap:.7rem;margin-top:1.2rem;flex-wrap:wrap;position:relative;}
+.badge{background:rgba(201,151,58,.25);border:1px solid rgba(201,151,58,.45);color:var(--gold-light);padding:.3rem .9rem;border-radius:20px;font-size:.82rem;font-weight:500;}
+.name-bar{max-width:860px;margin:1.5rem auto 0;padding:0 1.2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.name-bar label{font-weight:700;color:var(--ink-light);font-size:.95rem;white-space:nowrap;}
+.name-input{flex:1;min-width:160px;max-width:280px;border:2px solid var(--parchment-dark);border-radius:25px;padding:.5rem 1rem;font-family:'Heebo',sans-serif;font-size:.95rem;background:#fff;direction:rtl;transition:border-color .2s;}
+.name-input:focus{outline:none;border-color:var(--gold);}
+.name-tip{font-size:.8rem;color:var(--ink-light);opacity:.7;}
+.lvl-sel{display:flex;margin:1.4rem auto 0;max-width:720px;padding:0 1.5rem;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px var(--shadow);}
+.lvl-btn{flex:1;padding:.85rem 1rem;border:none;cursor:pointer;font-family:'Heebo',sans-serif;font-size:.95rem;font-weight:700;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:.2rem;}
+.lvl-btn .em{font-size:1.4rem;} .lvl-btn .lb{font-size:.78rem;font-weight:400;opacity:.8;}
+.lvl-btn:nth-child(1){background:#DFF0E8;color:#1A5C30;} .lvl-btn:nth-child(2){background:#FFF3D6;color:#8A5800;} .lvl-btn:nth-child(3){background:#E8EEF8;color:#1A3A6C;}
+.lvl-btn.active:nth-child(1){background:#2A8A4A;color:#fff;} .lvl-btn.active:nth-child(2){background:#C98A00;color:#fff;} .lvl-btn.active:nth-child(3){background:#1A4A8A;color:#fff;}
+.lvl-btn:hover:not(.active){filter:brightness(.93);}
+.wrap{max-width:860px;margin:1.8rem auto 3rem;padding:0 1.2rem;}
+.panel{display:none;animation:fi .4s ease;} .panel.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#fff;border-radius:16px;padding:1.8rem 2rem;margin-bottom:1.5rem;box-shadow:0 3px 18px var(--shadow);border-top:5px solid var(--gold);}
+.card.sync{border-top-color:var(--red-mid);} .card.async{border-top-color:var(--blue-civic);} .card.concept{border-top-color:var(--gold);}
+.clabel{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .75rem;border-radius:20px;margin-bottom:.8rem;}
+.clabel.sync{background:#FDEAEA;color:var(--red-deep);} .clabel.async{background:var(--blue-light);color:var(--blue-civic);} .clabel.concept{background:var(--gold-pale);color:#7A5800;}
+.card h2{font-family:'Frank Ruhl Libre',serif;font-size:1.55rem;font-weight:700;color:var(--ink);margin-bottom:.6rem;line-height:1.3;}
+.card>p{color:var(--ink-light);font-size:.97rem;margin-bottom:.9rem;}
+.bq{background:linear-gradient(135deg,var(--red-deep),#5C1010);color:#FDF3DC;border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1.6rem;text-align:center;box-shadow:0 4px 20px rgba(139,26,26,.3);}
+.bq .ql{font-size:.75rem;letter-spacing:.12em;color:var(--gold-light);font-weight:700;margin-bottom:.5rem;display:block;}
+.bq h3{font-family:'Frank Ruhl Libre',serif;font-size:clamp(1.1rem,3vw,1.65rem);font-weight:700;line-height:1.4;color:#fff;}
+.ctable{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px var(--shadow);}
+.ctable th{background:var(--ink);color:var(--gold-light);padding:.7rem 1rem;font-family:'Frank Ruhl Libre',serif;font-size:1rem;font-weight:700;text-align:right;}
+.ctable td{padding:.65rem 1rem;border-bottom:1px solid var(--parchment-dark);text-align:right;vertical-align:top;line-height:1.5;}
+.ctable tr:nth-child(even) td{background:var(--gold-pale);} .ctable tr:last-child td{border-bottom:none;}
+.ctable td:first-child{font-weight:700;color:var(--ink);min-width:130px;}
+.ec{background:#FFF8ED!important;border:2px dashed var(--parchment-dark)!important;color:#bbb;font-style:italic;font-size:.82rem;min-height:36px;min-width:140px;}
+.field{width:100%;border:2px solid var(--parchment-dark);border-radius:10px;padding:.75rem 1rem;font-family:'Heebo',sans-serif;font-size:.95rem;color:var(--ink);background:var(--gold-pale);resize:vertical;transition:border-color .2s;direction:rtl;}
+.field:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(201,151,58,.15);}
+.fl{display:block;font-weight:600;color:var(--ink-light);font-size:.88rem;margin-bottom:.4rem;margin-top:.8rem;}
+.ac{background:var(--gold-pale);border:2px solid var(--parchment-dark);border-radius:12px;padding:1.3rem 1.5rem;margin:1rem 0;}
+.ac h4{font-family:'Frank Ruhl Libre',serif;font-size:1.1rem;color:var(--ink);margin-bottom:.6rem;}
+.ac>p{color:var(--ink-light);font-size:.9rem;margin-bottom:.8rem;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0;}
+@media(max-width:540px){.sg{grid-template-columns:1fr;}}
+.sc{border-radius:12px;padding:1rem 1.2rem;border:2px solid transparent;}
+.sc.wise{background:#DFF0E8;border-color:#2A8A4A;} .sc.wicked{background:#FDEAEA;border-color:var(--red-mid);}
+.sc.simple{background:#FFF3D6;border-color:#C98A00;} .sc.silent{background:#E8EEF8;border-color:#4A7AC0;}
+.sn{font-family:'Frank Ruhl Libre',serif;font-size:1.05rem;font-weight:700;margin-bottom:.25rem;}
+.sc2{font-size:.82rem;font-weight:700;opacity:.75;margin-bottom:.35rem;} .sd{font-size:.82rem;line-height:1.5;}
+.poll{background:#fff;border:2px solid var(--parchment-dark);border-radius:12px;padding:1.2rem 1.5rem;margin:1rem 0;}
+.pq{font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:.8rem;}
+.popts{display:flex;flex-direction:column;gap:.5rem;}
+.popt{display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem;border-radius:8px;border:2px solid var(--parchment-dark);cursor:pointer;transition:all .2s;background:var(--gold-pale);font-size:.9rem;}
+.popt:hover{border-color:var(--gold);background:#FFF3D6;} .popt input{accent-color:var(--gold);width:1rem;height:1rem;cursor:pointer;} .popt.sel{border-color:var(--gold);background:var(--parchment-dark);font-weight:600;}
+.psub{background:linear-gradient(135deg,var(--red-deep),var(--red-mid));color:#FDF3DC;border:none;padding:.7rem 1.5rem;border-radius:25px;font-family:'Heebo',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;display:block;width:100%;margin-top:.9rem;transition:all .2s;}
+.psub:hover{transform:translateY(-2px);}
+.br{display:flex;gap:.7rem;margin-top:.9rem;flex-wrap:wrap;}
+
+.gbtn{background:linear-gradient(135deg,#1A7A3A,#2A9A50);color:#fff;border:none;padding:.7rem 1.5rem;border-radius:25px;font-family:'Heebo',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s;flex:1;}
+.gbtn:hover{transform:translateY(-2px);}
+.aifb{display:none;background:var(--purple-light);border:2px solid #C0AAD8;border-radius:12px;padding:1rem 1.2rem;margin-top:.8rem;font-size:.9rem;line-height:1.7;direction:rtl;}
+.aifb .aih{font-weight:700;color:var(--purple);margin-bottom:.6rem;font-size:.88rem;} .aifb .aib{color:var(--ink);} .ail{color:var(--purple);font-style:italic;}
+.submit-tip{background:var(--blue-light);border:2px solid #B8D0E8;border-radius:10px;padding:.9rem 1.2rem;margin-top:.8rem;font-size:.88rem;color:var(--blue-civic);line-height:1.8;display:none;}
+.ok{background:#DFF0E8;border:2px solid #2A8A4A;color:#1A5C30;border-radius:10px;padding:.8rem 1.2rem;font-weight:600;font-size:.9rem;display:none;margin-top:.8rem;text-align:center;}
+.ttabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap;}
+.ttab{padding:.45rem 1.1rem;border-radius:25px;border:2px solid var(--parchment-dark);background:#fff;color:var(--ink-light);font-family:'Heebo',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.ttab.active{background:var(--blue-civic);color:#fff;border-color:var(--blue-civic);}
+.ttab:hover:not(.active){border-color:var(--blue-civic);color:var(--blue-civic);}
+.tp{display:none;animation:fi .3s ease;} .tp.active{display:block;}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0;}
+@media(max-width:540px){.dg{grid-template-columns:1fr;}}
+.dc{background:var(--parchment);border:2px solid var(--parchment-dark);border-radius:10px;padding:.8rem 1rem;cursor:pointer;transition:all .2s;font-size:.88rem;}
+.dc:hover{border-color:var(--gold);background:var(--gold-pale);} .dc.sel{border-color:var(--green-ok);background:#DFF0E8;}
+.dc .ck{color:var(--green-ok);font-weight:700;display:none;} .dc.sel .ck{display:inline;}
+.tl{position:relative;padding-right:2rem;margin:1rem 0;}
+.tl::before{content:'';position:absolute;right:.75rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),var(--red-mid));}
+.ti{position:relative;margin-bottom:1.2rem;background:#fff;border-radius:10px;padding:.9rem 1.2rem;box-shadow:0 2px 8px var(--shadow);border-right:3px solid var(--gold);}
+.ti::before{content:'';position:absolute;right:-2.4rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;background:var(--gold);border-radius:50%;border:2px solid #fff;}
+.ti h4{font-family:'Frank Ruhl Libre',serif;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.25rem;} .ti p{font-size:.88rem;color:var(--ink-light);}
+.chip{display:inline-block;background:var(--blue-light);color:var(--blue-civic);border:1px solid #B8D0E8;border-radius:20px;padding:.2rem .7rem;font-size:.8rem;font-weight:600;margin:.15rem;}
+.hb{background:linear-gradient(135deg,#FFF8ED,var(--gold-pale));border-right:4px solid var(--gold);padding:.9rem 1.2rem;border-radius:0 10px 10px 0;margin:.8rem 0;font-size:.93rem;color:var(--ink);}
+.hb strong{color:var(--red-deep);}
+.tb{display:inline-flex;align-items:center;gap:.3rem;background:var(--gold-pale);border:1px solid var(--parchment-dark);color:#7A5800;padding:.2rem .7rem;border-radius:20px;font-size:.78rem;font-weight:600;margin-right:.4rem;}
+footer{text-align:center;padding:2rem 1rem;color:var(--ink-light);font-size:.8rem;opacity:.7;}
+@media(max-width:600px){.card{padding:1.3rem 1.2rem;}.lvl-sel{margin:1.2rem 1rem 0;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ornament">✦ &nbsp;✡&nbsp; ✦</div>
+  <h1>מ<span>עבדות</span> לחירות<br>מאזרח לאזרח</h1>
+  <p class="h-sub">שיעור אזרחות | כיתה ט' | פסח ואזרחות | 2026</p>
+  <div class="h-meta">
+    <span class="badge">⏱ 30–40 דקות בגוגל מיט</span>
+    <span class="badge">📋 משימה א-סינכרונית</span>
+    
+    <span class="badge">📤 הגשה ל-Google Forms</span>
+  </div>
+</header>
+
+<div class="name-bar">
+  <label for="sname">👤 שם מלא:</label>
+  <input type="text" id="sname" class="name-input" placeholder="כתוב/י את שמך לפני ההגשה" oninput="try{localStorage.setItem('sn',this.value)}catch(e){}">
+  <span class="name-tip">* נדרש להגשה לטופס</span>
+</div>
+
+<div class="lvl-sel">
+  <button class="lvl-btn active" onclick="setLvl(0,this)"><span class="em">🌱</span><span>רמה א'</span><span class="lb">בסיסי</span></button>
+  <button class="lvl-btn" onclick="setLvl(1,this)"><span class="em">🌿</span><span>רמה ב'</span><span class="lb">בינוני</span></button>
+  <button class="lvl-btn" onclick="setLvl(2,this)"><span class="em">🌳</span><span>רמה ג'</span><span class="lb">מאתגר</span></button>
+</div>
+
+<div class="wrap">
+
+<!-- LEVEL A -->
+<div class="panel active" id="p0">
+  <div class="bq"><span class="ql">🔍 השאלה הגדולה של השיעור</span><h3>מה הקשר בין יציאת מצרים לבין החיים שלנו כאזרחים בישראל?</h3></div>
+  <div class="card sync">
+    <span class="clabel sync">🎥 חלק א' — גוגל מיט <span class="tb">⏱ ~20 דקות</span></span>
+    <h2>ארבעה הבנים — ארבעה אזרחים</h2>
+    <p>ב"ליל הסדר" מספרים על ארבעה סוגי ילדים. איזה <strong>אזרח</strong> מסתתר בכל אחד?</p>
+    <div class="sg">
+      <div class="sc wise"><div class="sn">🧠 הבן החכם</div><div class="sc2">האזרח המעורב</div><div class="sd">שואל שאלות, מצביע בבחירות, מתעניין בכנסת.</div></div>
+      <div class="sc wicked"><div class="sn">😈 הבן הרשע</div><div class="sc2">האזרח שפוגע</div><div class="sd">מוציא את עצמו מהכלל, לא מחשיב זכויות אחרים.</div></div>
+      <div class="sc simple"><div class="sn">😊 הבן התם</div><div class="sc2">האזרח שלומד</div><div class="sd">לא יודע הכל, אבל רוצה לדעת — בדיוק כמונו!</div></div>
+      <div class="sc silent"><div class="sn">🤫 שאינו יודע לשאול</div><div class="sc2">האזרח הפסיבי</div><div class="sd">לא מצביע, לא משתתף. זו גם בחירה — ומי משלם?</div></div>
+    </div>
+    <div class="poll">
+      <div class="pq">🗳️ איזה בן אתה/את כרגע כאזרח?</div>
+      <div class="popts">
+        <label class="popt"><input type="radio" name="son" value="w"> 🧠 הבן החכם — אני כבר מעורב/ת</label>
+        <label class="popt"><input type="radio" name="son" value="s"> 😊 הבן התם — אני לומד/ת ורוצה להבין</label>
+        <label class="popt"><input type="radio" name="son" value="q"> 🤫 שאינו יודע לשאול — עדיין לא מתחבר/ת</label>
+      </div>
+      <button class="psub" onclick="showOk('pk1')">שלח תשובה ✓</button>
+      <div class="ok" id="pk1">✅ תודה! שיתפת את עצמך — זה כבר מעשה אזרחי!</div>
+    </div>
+  </div>
+  <div class="card concept">
+    <span class="clabel concept">📖 מושגים מהשיעור</span>
+    <h2>פסח ← אזרחות: הקישורים</h2>
+    <table class="ctable">
+      <tr><th>מה קרה בפסח</th><th>מושג אזרחי</th></tr>
+      <tr><td>עבדות = ללא זכויות</td><td>זכויות אדם — הבסיס לחיים בכבוד</td></tr>
+      <tr><td>פרעה החליט לבד</td><td>שלטון העם — ההפך מפרעה</td></tr>
+      <tr><td>בני ישראל יצאו — האם הם כבר מדינה?</td><td>מהי מדינה? שטח, עם, ריבונות, ממשל</td></tr>
+      <tr><td>10 הדיברות — כללי החברה</td><td>חוק יסוד — כמו חוקה קצרה</td></tr>
+    </table>
+  </div>
+  <div class="card async">
+    <span class="clabel async">📝 חלק ב' — משימה עצמאית <span class="tb">⏱ ~15 דקות</span></span>
+    <h2>המשימה שלך 🏠</h2><p>בחר/י מטלה אחת:</p>
+    <div class="ttabs">
+      <button class="ttab active" onclick="swT(this,'t-a0')">🎯 מטלה 1</button>
+      <button class="ttab" onclick="swT(this,'t-b0')">✍️ מטלה 2</button>
+      <button class="ttab" onclick="swT(this,'t-c0')">🌟 מטלה 3</button>
+    </div>
+    <div class="tp active" id="t-a0">
+      <div class="ac"><h4>🎯 אילו זכויות נשללו מעבדי מצרים?</h4>
+        <p>בחר/י 3 זכויות שנשללו מבני ישראל (לחץ/י לסימון):</p>
+        <div class="dg">
+          <div class="dc" onclick="togD(this)"><span class="ck">✓ </span>חופש תנועה</div>
+          <div class="dc" onclick="togD(this)"><span class="ck">✓ </span>זכות לבחור</div>
+          <div class="dc" onclick="togD(this)"><span class="ck">✓ </span>זכות לחינוך</div>
+          <div class="dc" onclick="togD(this)"><span class="ck">✓ </span>שוויון בפני החוק</div>
+          <div class="dc" onclick="togD(this)"><span class="ck">✓ </span>חופש דת</div>
+          <div class="dc" onclick="togD(this)"><span class="ck">✓ </span>כבוד האדם</div>
+        </div>
+        <label class="fl">הסבר/י — מדוע בחרת בדיוק בזכויות האלה?</label>
+        <textarea class="field" rows="3" id="fa0" placeholder="כתוב/י כאן..."></textarea>
+        <div class="br">
+          <button class="gbtn" onclick="toForms('fa0','רמה א — מטלה 1: זכויות שנשללו','tip-a0')">📤 הגש למורה</button>
+        </div>
+        </div>
+        <div class="submit-tip" id="tip-a0">✅ התשובה הועתקה! עכשיו:<br>1. הטופס נפתח בחלון חדש<br>2. מלא/י שם + <strong>רמה א — מטלה 1</strong><br>3. הדבק/י (Ctrl+V) ולחץ/י שלח!</div>
+      </div>
+    </div>
+    <div class="tp" id="t-b0">
+      <div class="ac"><h4>✍️ מכתב מעבד למשה</h4>
+        <p>כתוב/י מכתב קצר למשה ובו <strong>3 זכויות</strong> שאתה/ת מבקש/ת:</p>
+        <textarea class="field" rows="6" id="fb0" placeholder="&#x202B;משה רבנו שלום,&#10;אני עבד בית פרעה ואני סובל מכך ש..."></textarea>
+        <div class="br">
+          <button class="gbtn" onclick="toForms('fb0','רמה א — מטלה 2: מכתב למשה','tip-b0')">📤 הגש למורה</button>
+        </div>
+        </div>
+        <div class="submit-tip" id="tip-b0">✅ הועתק! מלא/י שם + <strong>רמה א — מטלה 2</strong> והדבק/י (Ctrl+V).</div>
+      </div>
+    </div>
+    <div class="tp" id="t-c0">
+      <div class="ac"><h4>🌟 הדיבר שלי לדמוקרטיה</h4>
+        <p>אם היית מוסיף/ה דיבר 11 לדמוקרטיה — מה היה כתוב בו?</p>
+        <label class="fl">הדיבר שלי:</label>
+        <textarea class="field" rows="2" id="fc0a" placeholder="לא תעשה... / כל אזרח יכול..."></textarea>
+        <label class="fl">למה זה חשוב לי:</label>
+        <textarea class="field" rows="3" id="fc0" placeholder="כתוב/י הסבר קצר..."></textarea>
+        <div class="br">
+          <button class="gbtn" onclick="toForms('fc0','רמה א — מטלה 3: הדיבר שלי','tip-c0','fc0a')">📤 הגש למורה</button>
+        </div>
+        </div>
+        <div class="submit-tip" id="tip-c0">✅ הועתק! מלא/י שם + <strong>רמה א — מטלה 3</strong> והדבק/י (Ctrl+V).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEVEL B -->
+<div class="panel" id="p1">
+  <div class="bq"><span class="ql">🔍 השאלה הגדולה של השיעור</span><h3>אם פרעה היה חי בישראל של היום — האם הוא יכול היה לשלוט? למה לא?</h3></div>
+  <div class="card sync">
+    <span class="clabel sync">🎥 חלק א' — גוגל מיט <span class="tb">⏱ ~25 דקות</span></span>
+    <h2>פרעה vs. הכנסת — טבלת השוואה חיה</h2>
+    <p>נמלא יחד — לחצ/י על תא ריק וכתוב/י ישירות!</p>
+    <table class="ctable">
+      <tr><th>קריטריון</th><th>ממלכת פרעה 👑</th><th>ישראל הדמוקרטית 🇮🇱</th></tr>
+      <tr><td>מי מחליט?</td><td>פרעה לבדו</td><td class="ec" contenteditable="true">כתוב/י כאן...</td></tr>
+      <tr><td>האם יש חוקים?</td><td>צו פרעה = חוק</td><td class="ec" contenteditable="true">כתוב/י כאן...</td></tr>
+      <tr><td>מה קורה למתנגד?</td><td>עונש מוות / עבדות</td><td class="ec" contenteditable="true">כתוב/י כאן...</td></tr>
+      <tr><td>שוויון בין אנשים?</td><td>לא — עבדים ואדונים</td><td class="ec" contenteditable="true">כתוב/י כאן...</td></tr>
+      <tr><td>מי מגן על הפרט?</td><td>אף אחד</td><td class="ec" contenteditable="true">כתוב/י כאן...</td></tr>
+    </table>
+    <div class="hb">💡 <strong>חשוב:</strong> שלטון העם — העם הוא הריבון, לא השליט. בישראל 2026 — הכנסת נבחרת בבחירות כלליות.</div>
+    <div class="poll">
+      <div class="pq">🗳️ מה ההבדל הכי גדול בין ממלכת פרעה לדמוקרטיה?</div>
+      <div class="popts">
+        <label class="popt"><input type="radio" name="d1" value="a"> 🗳️ שלטון העם — הכנסת נבחרת, לא יורשת</label>
+        <label class="popt"><input type="radio" name="d1" value="b"> ⚖️ שוויון — כולם שווים בפני החוק</label>
+        <label class="popt"><input type="radio" name="d1" value="c"> 📜 חוקים שמגנים על האזרח מפני הממשלה</label>
+        <label class="popt"><input type="radio" name="d1" value="d"> 🤝 חופש ביטוי — אפשר לבקר את השלטון</label>
+      </div>
+      <button class="psub" onclick="showOk('pk2')">שלח ✓</button>
+      <div class="ok" id="pk2">✅ נדון על זה בגוגל מיט!</div>
+    </div>
+  </div>
+  <div class="card concept">
+    <span class="clabel concept">📖 מושגים</span>
+    <h2>הקשרים: פסח ↔ אזרחות</h2>
+    <div class="hb"><strong>שלטון העם</strong> — לפרעה לא היה. לישראל יש: הכנסת נבחרת על ידי כלל האזרחים.</div>
+    <div class="hb"><strong>הכרעת הרוב</strong> — הכנסת מצביעה. גם בסדר פסח יש ויכוח ומסקנות!</div>
+    <div class="hb"><strong>זכויות האדם</strong> — חוק יסוד: כבוד האדם וחירותו (1992) מגן על הזכויות שנשללו מהעבדים.</div>
+    <div style="margin-top:.8rem"><span class="chip">שלטון העם</span><span class="chip">הכרעת הרוב</span><span class="chip">זכויות אדם</span><span class="chip">כבוד האדם</span><span class="chip">ריבונות</span><span class="chip">מדינה</span><span class="chip">כנסת ישראל</span></div>
+  </div>
+  <div class="card async">
+    <span class="clabel async">📝 חלק ב' — משימה עצמאית <span class="tb">⏱ ~20 דקות</span></span>
+    <h2>המשימה שלך 🏠</h2>
+    <div class="ttabs">
+      <button class="ttab active" onclick="swT(this,'t-a1')">🎯 מטלה 1</button>
+      <button class="ttab" onclick="swT(this,'t-b1')">✍️ מטלה 2</button>
+    </div>
+    <div class="tp active" id="t-a1">
+      <div class="ac"><h4>🎯 "אם פרעה היה ח"כ..."</h4>
+        <label class="fl">מהו העיקרון הדמוקרטי שהיה הכי קשה לפרעה לקבל? למה?</label>
+        <textarea class="field" rows="3" id="fa1" placeholder="לדעתי, פרעה הכי היה מתקשה עם עיקרון... כי..."></textarea>
+        <label class="fl">דוגמה מהיסטוריה של ישראל שבה עיקרון זה כמעט הופר:</label>
+        <textarea class="field" rows="3" id="fa1b" placeholder="לדוגמה..."></textarea>
+        <div class="br">
+          <button class="gbtn" onclick="toForms('fa1','רמה ב — מטלה 1: פרעה והדמוקרטיה','tip-a1','fa1b')">📤 הגש למורה</button>
+        </div>
+        </div>
+        <div class="submit-tip" id="tip-a1">✅ הועתק! מלא/י שם + <strong>רמה ב — מטלה 1</strong> והדבק/י (Ctrl+V).</div>
+      </div>
+    </div>
+    <div class="tp" id="t-b1">
+      <div class="ac"><h4>✍️ כתבה עיתונאית קצרה</h4>
+        <p>כתוב/י כתבה של 5–8 משפטים: <strong>"אם בני ישראל היו צריכים לבחור כנסת בצאתם ממצרים"</strong></p>
+        <textarea class="field" rows="7" id="fb1" placeholder="כותרת: ______&#10;&#10;לאחר שנים ארוכות של עבדות..."></textarea>
+        <div class="br">
+          <button class="gbtn" onclick="toForms('fb1','רמה ב — מטלה 2: כתבה עיתונאית','tip-b1')">📤 הגש למורה</button>
+        </div>
+        </div>
+        <div class="submit-tip" id="tip-b1">✅ הועתק! מלא/י שם + <strong>רמה ב — מטלה 2</strong> והדבק/י (Ctrl+V).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEVEL C -->
+<div class="panel" id="p2">
+  <div class="bq"><span class="ql">🔍 השאלה הגדולה של השיעור</span><h3>האם מתן תורה בסיני היה מעשה דמוקרטי? ומה זה מלמד אותנו על יסוד המדינה?</h3></div>
+  <div class="card sync">
+    <span class="clabel sync">🎥 חלק א' — גוגל מיט <span class="tb">⏱ ~30 דקות</span></span>
+    <h2>Case Study: יציאת מצרים כמנגנון ייסוד מדינה</h2>
+    <p>נבחן את הסיפור לפי 4 מרכיבי המדינה — ומה חסר.</p>
+    <div class="tl">
+      <div class="ti"><h4>שלב א' — שעבוד: היעדר מדינה</h4><p>אין עם מאורגן, אין שטח, אין ריבונות. קבוצת עבדים ללא זכויות.</p></div>
+      <div class="ti"><h4>שלב ב' — יציאת מצרים: עם ללא מדינה</h4><p>יש עם — אבל עדיין אין שטח ואין מוסדות. האם זה מספיק?</p></div>
+      <div class="ti"><h4>שלב ג' — מתן תורה: "חוקה" ראשונה?</h4><p>10 הדיברות = כללים לחברה. אבל מי החליט? האם הייתה הצבעה?</p></div>
+      <div class="ti"><h4>שלב ד' — כניסה לארץ: מדינה בפועל?</h4><p>יש שטח, יש עם, יש חוק — מה עוד חסר לפי הגדרה מודרנית?</p></div>
+    </div>
+    <div class="poll">
+      <div class="pq">🗳️ האם מתן תורה היה מעשה דמוקרטי?</div>
+      <div class="popts">
+        <label class="popt"><input type="radio" name="sin" value="y"> ✅ כן — העם הסכים ("נעשה ונשמע")</label>
+        <label class="popt"><input type="radio" name="sin" value="n"> ❌ לא — לא הייתה הצבעה חופשית, לא ניתן לסרב</label>
+        <label class="popt"><input type="radio" name="sin" value="p"> ⚖️ חלקית — יש הסכמה, אבל לא מנגנון דמוקרטי אמיתי</label>
+      </div>
+      <button class="psub" onclick="showOk('pk3')">שלח ✓</button>
+      <div class="ok" id="pk3">✅ נשמר!</div>
+    </div>
+    <div class="hb" style="margin-top:1rem">💡 <strong>לדיון:</strong> מה ההבדל בין <em>הסכמה מחוסר ברירה</em> לבין <em>הסכמה דמוקרטית אמיתית</em>?</div>
+  </div>
+  <div class="card concept">
+    <span class="clabel concept">📖 ניתוח מעמיק</span>
+    <h2>4 מרכיבי המדינה — בחינת יציאת מצרים</h2>
+    <table class="ctable">
+      <tr><th>מרכיב המדינה</th><th>מצב בני ישראל</th><th>ישראל 1948</th></tr>
+      <tr><td>🗺️ שטח קבוע</td><td>❌ מדבר — אין שטח קבוע</td><td>✅ הוכרז</td></tr>
+      <tr><td>👥 אוכלוסייה</td><td>✅ עם מוגדר</td><td>✅ קיים</td></tr>
+      <tr><td>🏛️ ממשל ריבוני</td><td>⚠️ משה = מנהיג, אבל לא נבחר</td><td>✅ ממשלה, כנסת</td></tr>
+      <tr><td>📜 חוק עליון</td><td>⚠️ תורה — לא חוקה דמוקרטית</td><td>⚠️ חוקי יסוד (ללא חוקה)</td></tr>
+    </table>
+    <div class="hb" style="margin-top:1rem">🤔 <strong>פרדוקס ישראלי (2026):</strong> ישראל עדיין אין לה חוקה שלמה — רק חוקי יסוד. האם אנחנו עדיין "בדרך לסיני"?</div>
+  </div>
+  <div class="card async">
+    <span class="clabel async">📝 חלק ב' — משימה עצמאית <span class="tb">⏱ ~25 דקות</span></span>
+    <h2>המשימה שלך 🏠</h2>
+    <div class="ttabs">
+      <button class="ttab active" onclick="swT(this,'t-a2')">⚖️ עמדה</button>
+      <button class="ttab" onclick="swT(this,'t-b2')">📜 חוקה</button>
+      <button class="ttab" onclick="swT(this,'t-c2')">🔬 ניתוח</button>
+    </div>
+    <div class="tp active" id="t-a2">
+      <div class="ac"><h4>⚖️ "נעשה ונשמע" — הסכמה דמוקרטית?</h4>
+        <p>כתוב/י עמדה מנומקת (6–10 משפטים): טענה, הנמקה, דוגמה, נגד-טענה.</p>
+        <label class="fl">הטענה שלי:</label>
+        <textarea class="field" rows="2" id="fa2a" placeholder="לדעתי, מתן תורה (היה / לא היה) מעשה דמוקרטי כי..."></textarea>
+        <label class="fl">הנמקה + דוגמה:</label>
+        <textarea class="field" rows="3" id="fa2b" placeholder="הראיה לכך היא..."></textarea>
+        <label class="fl">נגד-טענה + סיכום:</label>
+        <textarea class="field" rows="3" id="fa2" placeholder="ניתן לטעון כנגדי ש... אך לסיכום..."></textarea>
+        <div class="br">
+          <button class="gbtn" onclick="toForms('fa2','רמה ג — עמדה: מתן תורה','tip-a2','fa2a')">📤 הגש למורה</button>
+        </div>
+        </div>
+        <div class="submit-tip" id="tip-a2">✅ הועתק! מלא/י שם + <strong>רמה ג — עמדה</strong> והדבק/י (Ctrl+V).</div>
+      </div>
+    </div>
+    <div class="tp" id="t-b2">
+      <div class="ac"><h4>📜 נסח חוקה לבני ישראל במדבר</h4>
+        <p>כתוב/י 3 סעיפים לחוקה בהתבסס על עקרונות דמוקרטיים.</p>
+        <label class="fl">סעיף 1 — שלטון העם:</label>
+        <textarea class="field" rows="2" id="fb2a" placeholder="הממשלה תיבחר על ידי..."></textarea>
+        <label class="fl">סעיף 2 — זכויות האדם:</label>
+        <textarea class="field" rows="2" id="fb2b" placeholder="כל אדם זכאי ל..."></textarea>
+        <label class="fl">סעיף 3 — הכרעת הרוב:</label>
+        <textarea class="field" rows="2" id="fb2" placeholder="החלטות תתקבלנה על ידי..."></textarea>
+        <label class="fl">האם החוקה שלך עדיפה על 10 הדיברות?</label>
+        <textarea class="field" rows="3" id="fb2c" placeholder="לדעתי..."></textarea>
+        <div class="br">
+          <button class="gbtn" onclick="toForms('fb2c','רמה ג — חוקה לבני ישראל','tip-b2','fb2')">📤 הגש למורה</button>
+        </div>
+        </div>
+        <div class="submit-tip" id="tip-b2">✅ הועתק! מלא/י שם + <strong>רמה ג — חוקה</strong> והדבק/י (Ctrl+V).</div>
+      </div>
+    </div>
+    <div class="tp" id="t-c2">
+      <div class="ac"><h4>🔬 ניתוח: ישראל 1948 vs. ישראל 2026</h4>
+        <label class="fl">מה משותף בין "רגע" יציאת מצרים לרגע הקמת המדינה ב-1948?</label>
+        <textarea class="field" rows="3" id="fc2a" placeholder="שני המקרים מציגים..."></textarea>
+        <label class="fl">האם חוסר חוקה פוגע בדמוקרטיה הישראלית ב-2026?</label>
+        <textarea class="field" rows="3" id="fc2" placeholder="לדעתי..."></textarea>
+        <label class="fl">עיקרון דמוקרטי שהיית רוצה לראות בחוקה:</label>
+        <textarea class="field" rows="2" id="fc2b" placeholder="הייתי מוסיף/ה..."></textarea>
+        <div class="br">
+          <button class="gbtn" onclick="toForms('fc2','רמה ג — ניתוח השוואתי','tip-c2','fc2a')">📤 הגש למורה</button>
+        </div>
+        </div>
+        <div class="submit-tip" id="tip-c2">✅ הועתק! מלא/י שם + <strong>רמה ג — ניתוח</strong> והדבק/י (Ctrl+V).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>שיעור אזרחות | כיתה ט' | פסח ואזרחות — "מעבדות לחירות" &nbsp;|&nbsp; 🌿 חג פסח שמח! &nbsp;|&nbsp; 2026</footer>
+
+<script>
+const FORM_URL = 'https://forms.gle/CHSqty64wzphNcBv9';
+
+
+
+(function(){ try{const n=localStorage.getItem('sn');if(n)document.getElementById('sname').value=n;}catch(e){} })();
+
+function setLvl(i,btn){
+  document.querySelectorAll('.lvl-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('p'+i).classList.add('active');
+  window.scrollTo({top:document.querySelector('.lvl-sel').offsetTop-20,behavior:'smooth'});
+}
+function swT(btn,id){
+  const sc=btn.closest('.card');
+  sc.querySelectorAll('.ttab').forEach(t=>t.classList.remove('active'));
+  sc.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+function showOk(id){ document.getElementById(id).style.display='block'; }
+document.querySelectorAll('.popt').forEach(l=>{
+  l.addEventListener('click',()=>{
+    const n=l.querySelector('input').name;
+    document.querySelectorAll(`input[name="${n}"]`).forEach(i=>i.closest('.popt').classList.remove('sel'));
+    l.classList.add('sel');
+  });
+});
+document.querySelectorAll('.ec').forEach(c=>{
+  c.addEventListener('focus',()=>{ if(c.textContent.trim()==='כתוב/י כאן...'){ c.textContent=''; c.style.cssText='color:var(--ink);font-style:normal;background:#FFF8F0;'; } });
+  c.addEventListener('blur',()=>{ if(!c.textContent.trim()){ c.textContent='כתוב/י כאן...'; c.style.cssText=''; } });
+});
+function togD(card){
+  const sel=card.closest('.dg').querySelectorAll('.dc.sel');
+  if(card.classList.contains('sel')) card.classList.remove('sel');
+  else if(sel.length<3) card.classList.add('sel');
+}
+function toForms(mainId,taskLabel,tipId,extraId){
+  const mainEl=document.getElementById(mainId);
+  let text=mainEl?mainEl.value.trim():'';
+  if(extraId){ const ex=(document.getElementById(extraId)||{}).value||''; if(ex.trim()) text=ex.trim()+'\n\n'+text; }
+  if(!text){ alert('אנא כתוב/י תשובה לפני ההגשה.'); return; }
+  navigator.clipboard.writeText(text).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.style.cssText='position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  });
+  document.getElementById(tipId).style.display='block';
+  setTimeout(()=>window.open(FORM_URL,'_blank'),400);
+}
+
+</script>
+</body>
+</html>
